@@ -1,0 +1,27 @@
+witty.dev
+db:freelance
+create table public.jobs (
+  id text not null,
+  title text not null,
+  client text not null,
+  type text not null default 'design'::text,
+  status text not null default 'backlog'::text,
+  price numeric null default 0,
+  paid numeric null default 0,
+  deadline date null,
+  notes text null default ''::text,
+  "currentStep" integer null default 0,
+  steps jsonb null,
+  "createdAt" timestamp with time zone null default now(),
+  "updatedAt" timestamp with time zone null default now(),
+  user_id uuid null,
+  constraint jobs_pkey primary key (id),
+  constraint jobs_user_id_fkey foreign KEY (user_id) references auth.users (id)
+) TABLESPACE pg_default;
+
+ALTER TABLE jobs ADD COLUMN IF NOT EXISTS user_id UUID REFERENCES auth.users(id);
+
+DROP POLICY IF EXISTS "allow_all" ON jobs;
+CREATE POLICY "owner_only" ON jobs
+  FOR ALL USING (auth.uid() = user_id)
+  WITH CHECK (auth.uid() = user_id);

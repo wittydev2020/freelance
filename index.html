@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>FreelanceCRM — Workspace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ── SIDEBAR OVERLAY (mobile) ─────────────────────────── -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- ── SIDEBAR ──────────────────────────────────────────── -->
+  <aside id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">Freelance</div>
+      <div class="logo-title">CRM Workspace</div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <div class="nav-section-label">Views</div>
+      <div class="nav-item active" data-view="kanban">
+        <span class="nav-icon">⊞</span>
+        <span>Kanban Board</span>
+      </div>
+      <div class="nav-item" data-view="dashboard">
+        <span class="nav-icon">◈</span>
+        <span>Dashboard</span>
+      </div>
+      <div class="nav-item" data-view="calendar">
+        <span class="nav-icon">▦</span>
+        <span>Calendar</span>
+      </div>
+
+      <div class="nav-section-label" style="margin-top:8px;" id="status-filter-label">Status Filter</div>
+      <div id="status-filter-nav">
+        <div class="nav-item" data-status="all">
+          <span class="nav-icon" style="color:var(--text-muted);">◉</span>
+          <span>ทั้งหมด</span>
+        </div>
+        <div class="nav-item" data-status="backlog">
+          <span class="nav-icon" style="color:var(--text-muted);">○</span>
+          <span>Backlog</span>
+        </div>
+        <div class="nav-item" data-status="progress">
+          <span class="nav-icon" style="color:var(--accent-cyan);">◆</span>
+          <span>In Progress</span>
+        </div>
+        <div class="nav-item" data-status="review">
+          <span class="nav-icon" style="color:var(--accent-amber);">◇</span>
+          <span>Review</span>
+        </div>
+        <div class="nav-item" data-status="done">
+          <span class="nav-icon" style="color:var(--accent-green);">✓</span>
+          <span>Done</span>
+        </div>
+      </div>
+
+      <div class="nav-section-label" style="margin-top:8px;">Settings</div>
+      <div class="nav-item" id="nav-job-types">
+        <span class="nav-icon" style="color:var(--accent-violet);">⊛</span>
+        <span>ประเภทงาน</span>
+        <span class="nav-badge" id="nav-jt-count" style="background:var(--accent-violet);">4</span>
+      </div>
+
+      <div class="nav-section-label" style="margin-top:8px;">Finance</div>
+      <div class="nav-item" id="nav-overdue-item" data-status="overdue-filter">
+        <span class="nav-icon" style="color:var(--accent-red);">⚠</span>
+        <span>Overdue</span>
+        <span class="nav-badge" id="nav-overdue-badge" style="display:none;background:var(--accent-red);">0</span>
+      </div>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <div id="sync-status" style="margin-bottom:10px;justify-content:center;">
+        <span style="width:7px;height:7px;border-radius:50%;background:var(--text-muted);display:inline-block;"></span>
+        <span>◌ Local Mode</span>
+      </div>
+      <div style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);font-family:var(--font-mono);margin-bottom:8px;">Overview</div>
+      <div class="stats-grid">
+        <div class="stat-pill">
+          <div class="stat-val" id="stat-active">—</div>
+          <div class="stat-lbl">Active</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-val" style="color:var(--accent-red);" id="stat-overdue">—</div>
+          <div class="stat-lbl">Overdue</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-val" style="color:var(--accent-green);font-size:12px;" id="stat-revenue">—</div>
+          <div class="stat-lbl">Revenue</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-val" style="color:var(--accent-amber);font-size:12px;" id="stat-pending">—</div>
+          <div class="stat-lbl">Pending</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN AREA ─────────────────────────────────────────── -->
+  <main id="main">
+
+    <!-- ── TOPBAR ────────────────────────────────────────── -->
+    <header id="topbar">
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="เมนู">☰</button>
+
+      <div class="topbar-info">
+        <div class="topbar-title">Kanban Board</div>
+        <div class="topbar-sub">FREELANCE WORKSPACE</div>
+      </div>
+
+      <!-- View Switcher Tabs -->
+      <div class="view-switcher" id="view-switcher">
+        <button class="view-btn active" data-view="kanban">
+          <span class="view-icon">⊞</span>
+          <span>Board</span>
+        </button>
+        <button class="view-btn" data-view="dashboard">
+          <span class="view-icon">◈</span>
+          <span>Analytics</span>
+        </button>
+        <button class="view-btn" data-view="calendar">
+          <span class="view-icon">▦</span>
+          <span>Calendar</span>
+        </button>
+      </div>
+
+      <!-- Search (full width now) -->
+      <div class="search-wrap" id="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="search-input" placeholder="ค้นหางาน / ลูกค้า...  (Ctrl+K)" autocomplete="off">
+      </div>
+
+      <!-- Notification Bell -->
+      <button class="notif-btn" id="notif-btn" title="การแจ้งเตือน">
+        <span>🔔</span>
+        <span class="notif-dot" id="notif-dot" style="display:none;"></span>
+      </button>
+
+      <button class="btn-new" id="btn-new-job">
+        <span>+</span>
+        <span>งานใหม่</span>
+      </button>
+
+      <!-- User Badge (shown after login) -->
+      <div class="user-badge" id="user-badge" style="display:none;" title="ออกจากระบบ">
+        <div class="user-avatar" id="user-avatar">?</div>
+        <span id="user-email-short"></span>
+      </div>
+    </header>
+
+    <!-- ── SUBBAR (filter chips — kanban only) ───────────────── -->
+    <div id="subbar" style="display:flex;">
+      <div class="filter-chips" id="filter-chips">
+        <span class="filter-label">กรองโดย:</span>
+        <div class="chip active" data-filter="payment" data-val="all">ทั้งหมด</div>
+        <div class="chip chip-paid" data-filter="payment" data-val="paid">✓ ชำระแล้ว</div>
+        <div class="chip chip-unpaid" data-filter="payment" data-val="unpaid">⏳ ค้างชำระ</div>
+        <div class="chip chip-overdue" data-filter="payment" data-val="overdue">⚠ เกิน Deadline</div>
+      </div>
+      <div id="active-filter-summary"></div>
+    </div>
+
+    <!-- ── CONTENT (managed by Router) ───────────────────── -->
+    <div id="board-wrap" style="flex:1;overflow-x:auto;overflow-y:hidden;padding:20px 24px;">
+      <div id="kanban-board" style="display:flex;gap:16px;height:100%;min-width:max-content;"></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Toast -->
+<div id="toast-container"></div>
+
+<!-- Auth Screen (shown before login) -->
+<div id="auth-screen">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="auth-logo-mark">Freelance</div>
+      <div class="auth-logo-title">CRM Workspace</div>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="signin">เข้าสู่ระบบ</button>
+      <button class="auth-tab" data-tab="signup">สมัครสมาชิก</button>
+    </div>
+
+    <div id="auth-error" class="auth-error"></div>
+    <div id="auth-success" class="auth-success"></div>
+
+    <div class="form-group">
+      <label class="form-label">อีเมล</label>
+      <input type="email" id="auth-email" class="form-input" placeholder="your@email.com" autocomplete="email">
+    </div>
+    <div class="form-group">
+      <label class="form-label">รหัสผ่าน</label>
+      <div style="position:relative;">
+        <input type="password" id="auth-password" class="form-input" placeholder="••••••••" autocomplete="current-password" style="padding-right:40px;">
+        <button id="toggle-pw" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:14px;">👁</button>
+      </div>
+    </div>
+
+    <button class="auth-submit" id="auth-submit">เข้าสู่ระบบ</button>
+
+    <div class="auth-footer" id="auth-mode-hint">
+      ระบบจะจำ session ไว้อัตโนมัติ
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="store.js?v=6"></script>
+<script src="api.js?v=6"></script>
+<script src="auth.js?v=6"></script>
+<script src="ui-components.js?v=6"></script>
+<script src="router.js?v=6"></script>
+<script src="app.js?v=6"></script>
+
+</body>
+</html>
